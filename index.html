@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Isadora</title>
+  <style>
+    :root {
+      --rosa: #ff4f9a;
+      --vermelho: #c1121f;
+      --vermelho-claro: #e63946;
+      --branco: #ffffff;
+      --cinza: #f4f4f4;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--branco), var(--cinza));
+      color: #333;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px;
+    }
+
+    .card {
+      max-width: 850px;
+      background: var(--branco);
+      border-radius: 24px;
+      padding: 55px;
+      box-shadow: 0 20px 40px rgba(193, 18, 31, 0.25);
+      border: 3px solid var(--vermelho);
+      animation: fadeIn 1.4s ease;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 3.2rem;
+      color: var(--vermelho);
+      margin-bottom: 30px;
+      letter-spacing: 2px;
+    }
+
+    p {
+      font-size: 1.25rem;
+      line-height: 1.9;
+      margin-bottom: 22px;
+    }
+
+    .buttons {
+      margin-top: 40px;
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    button {
+      padding: 14px 32px;
+      font-size: 1.1rem;
+      border-radius: 30px;
+      border: none;
+      cursor: pointer;
+      background: linear-gradient(135deg, var(--vermelho), var(--vermelho-claro));
+      color: var(--branco);
+      box-shadow: 0 10px 20px rgba(193, 18, 31, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    button:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 15px 30px rgba(193, 18, 31, 0.45);
+    }
+
+    .mensagem {
+      margin-top: 35px;
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: var(--vermelho);
+      min-height: 40px;
+      transition: opacity 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(25px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Isaaaa</h1>
+
+    <p>
+      Você é bonita de um jeito que não pede explicação. Sua presença ilumina,
+      seu sorriso aquece e seu olhar diz coisas que palavras nunca alcançam.
+    </p>
+
+    <p>
+      Você é bonita nos detalhes, no cuidado espontâneo, na intensidade suave
+      de quem sente tudo de verdade.
+    </p>
+
+    <p>
+      Você é bonita quando ri, quando pensa demais, quando fica em silêncio.
+      Bonita quando está forte. Bonita quando está vulnerável.
+    </p>
+
+    <div class="buttons">
+      <button onclick="mostrarMensagem(1)">Clique se ficou feliz</button>
+      <button onclick="mostrarMensagem(2)">Clique se sorrir agora</button>
+      <button onclick="mostrarMensagem(3)">Clique sem motivo</button>
+    </div>
+
+    <div class="mensagem" id="mensagem"></div>
+
+    <p style="margin-top:40px; font-size:1.7rem; font-weight:bold; color:#c1121f;">
+      Isadora, você é perfeita.
+    </p>
+  </div>
+
+  <script>
+    function mostrarMensagem(tipo) {
+      const mensagem = document.getElementById('mensagem');
+      const textos = {
+        1: 'Que boommm que ficou felizzz ',
+        2: 'Seu sorriso é lindoooo.',
+        3: 'Que verrgonhaa, espero que tenha gostadoooo.'
+      };
+      mensagem.style.opacity = 0;
+      setTimeout(() => {
+        mensagem.textContent = textos[tipo];
+        mensagem.style.opacity = 1;
+      }, 200);
+    }
+  </script>
+</body>
+</html>
